@@ -28,7 +28,5 @@ export function hasV7ContextIds(props) {
     (props.organizationScopeIds == null || ids(props.organizationScopeIds)) &&
     (props.roles === undefined || (Array.isArray(props.roles) && props.roles.every(role => isUuidV7(role?.id)))) &&
     (props.menus === undefined || menus(props.menus)) &&
-    (props.dataGrants === undefined || (Array.isArray(props.dataGrants) && props.dataGrants.every(grant =>
-      isUuidV7(grant?.subjectUserId) && isUuidV7(grant?.tenantId) && ids(grant?.organizationIds)))) &&
     (props.entryVersionId == null || isUuidV7(props.entryVersionId))
 }

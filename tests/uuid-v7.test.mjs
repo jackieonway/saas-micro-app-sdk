@@ -55,7 +55,6 @@ test('context identities reject legacy UUIDs, nil and non-RFC variants before tr
       value => { value.roles = [{ id }] },
       value => { value.menus = [{ id: newUuid(), children: [{ id }] }] },
       value => { value.entryVersionId = id },
-      value => { value.dataGrants = [{ subjectUserId: id, tenantId: newUuid(), organizationIds: [] }] },
     ]) {
       const context = props(); change(context)
       assert.throws(() => createContextClient(context), error => error.code === 'UNSUPPORTED_MICRO_PROPS')

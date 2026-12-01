@@ -189,7 +189,7 @@ test('notification helper preserves event idempotency and only consumes the supp
 test('authorization identity excludes display fields but rejects unknown fields and catches in-place authorization mutation', async () => {
   const initial = props(), key = authorizationContextSignature(initial)
   assert.equal(sameAuthorizationContext(initial, { ...initial, theme: 'dark', routePath: '/micro/orders/details', onNotify() {} }), true)
-  for (const change of [{ dataGrants: [] }, { permissions: [] }, { menus: [] }, { entryVersionId: 'new-entry' },
+  for (const change of [{ permissions: [] }, { menus: [] }, { entryVersionId: 'new-entry' },
     { deploymentVersion: 'v2' }, { futureAuthorizationField: true }]) assert.equal(sameAuthorizationContext(initial, { ...initial, ...change }), false)
   assert.equal(authorizationContextSignature({ ...initial, futureAuthorizationField: true }), null)
   assert.equal(sameAuthorizationContext({ ...initial, roles: undefined }, { ...initial, roles: ['undefined'] }), false)
@@ -215,7 +215,7 @@ test('presentation updates retain pending SDK requests with the same live creden
 })
 
 test('unchanged metadata cannot retain requests across changed grants, expiry, host signal or invalid SDK updates', async () => {
-  for (const change of [value => ({ ...value, dataGrants: [] }), value => ({ ...value, expiresAt: new Date(Date.now() + 120000).toISOString() }),
+  for (const change of [value => ({ ...value, expiresAt: new Date(Date.now() + 120000).toISOString() }),
     value => ({ ...value, signal: new AbortController().signal }), value => ({ ...value, sdkVersion: '99.0.0' }),
     value => { value.permissions = []; return value }, value => { value.signal = new AbortController().signal; return value }]) {
     const waiting = deferred(), initial = props(); let signal

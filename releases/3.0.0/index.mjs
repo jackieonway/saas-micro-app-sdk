@@ -123,7 +123,7 @@ function menus(value) {
   return true;
 }
 function hasV7ContextIds(props) {
-  return isUuidV7(props?.user?.id) && isUuidV7(props?.tenant?.id) && isUuidV7(props?.organization?.id) && (props.organizationScopeIds == null || ids(props.organizationScopeIds)) && (props.roles === void 0 || Array.isArray(props.roles) && props.roles.every((role) => isUuidV7(role?.id))) && (props.menus === void 0 || menus(props.menus)) && (props.dataGrants === void 0 || Array.isArray(props.dataGrants) && props.dataGrants.every((grant) => isUuidV7(grant?.subjectUserId) && isUuidV7(grant?.tenantId) && ids(grant?.organizationIds))) && (props.entryVersionId == null || isUuidV7(props.entryVersionId));
+  return isUuidV7(props?.user?.id) && isUuidV7(props?.tenant?.id) && isUuidV7(props?.organization?.id) && (props.organizationScopeIds == null || ids(props.organizationScopeIds)) && (props.roles === void 0 || Array.isArray(props.roles) && props.roles.every((role) => isUuidV7(role?.id))) && (props.menus === void 0 || menus(props.menus)) && (props.entryVersionId == null || isUuidV7(props.entryVersionId));
 }
 
 // examples/micro-app-sdk/src/http.mjs
@@ -367,7 +367,6 @@ var authorizationFields = Object.freeze([
   "organizationScopeIds",
   "roles",
   "permissions",
-  "dataGrants",
   "menus"
 ]);
 var knownFields = /* @__PURE__ */ new Set([...authorizationFields, "signal", "theme", "routePath", "onNavigate", "onNotify"]);

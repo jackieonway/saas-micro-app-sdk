@@ -11,7 +11,6 @@
     "MicroRuntimeMode": { "type": "string", "enum": ["TRUSTED"] },
     "MicroTheme": { "type": "string", "enum": ["light", "dark"] },
     "MicroNotifyVariant": { "type": "string", "enum": ["default", "success", "error", "warning", "info"] },
-    "MicroDataScope": { "type": "string", "enum": ["SELF", "ORG", "ORG_SUBTREE", "TENANT"] },
     "NotificationType": { "type": "string", "enum": ["INFO", "SUCCESS", "WARNING", "SECURITY"] },
     "MicroUser": {
       "type": "object", "required": ["id", "username", "displayName"],
@@ -28,15 +27,6 @@
     "MicroRole": {
       "type": "object", "required": ["id", "name", "code"],
       "properties": { "id": { "type": "string", "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$", "minLength": 1 }, "name": { "type": "string" }, "code": { "type": "string" } }
-    },
-    "MicroDataGrant": {
-      "type": "object", "required": ["resource", "action", "scope", "subjectUserId", "tenantId", "organizationIds"],
-      "properties": {
-        "resource": { "type": "string", "minLength": 1 }, "action": { "type": "string", "minLength": 1 },
-        "scope": { "$ref": "#/$defs/MicroDataScope" }, "subjectUserId": { "type": "string", "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$", "minLength": 1 },
-        "tenantId": { "type": "string", "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$", "minLength": 1 },
-        "organizationIds": { "type": "array", "x-release-limit": { "maxItems": "maxOrganizationScopeIds" }, "items": { "type": "string", "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$", "minLength": 1 } }
-      }
     },
     "MicroMenuType": { "type": "string", "enum": ["DIR", "MENU", "BUTTON"] },
     "MicroMenuItem": {
@@ -61,7 +51,7 @@
     },
     "AppAuthorizationContext": {
       "type": "object",
-      "required": ["contractVersion", "contextVersion", "expiresAt", "appCode", "application", "user", "tenant", "organization", "roles", "permissions", "dataGrants", "menus"],
+      "required": ["contractVersion", "contextVersion", "expiresAt", "appCode", "application", "user", "tenant", "organization", "roles", "permissions", "menus"],
       "properties": {
         "contractVersion": { "$ref": "#/$defs/ContextContractVersion" },
         "contextVersion": { "type": "string", "minLength": 1 }, "expiresAt": { "type": "string", "format": "date-time" },
@@ -71,13 +61,12 @@
         "organizationScopeIds": { "type": ["array", "null"], "x-release-limit": { "maxItems": "maxOrganizationScopeIds" }, "items": { "type": "string", "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$", "minLength": 1 }, "x-rust-tristate": true },
         "roles": { "type": "array", "items": { "$ref": "#/$defs/MicroRole" } },
         "permissions": { "type": "array", "items": { "type": "string" } },
-        "dataGrants": { "type": "array", "items": { "$ref": "#/$defs/MicroDataGrant" } },
         "menus": { "type": "array", "items": { "$ref": "#/$defs/MicroMenuItem" } }
       }
     },
     "MicroPropsWire": {
       "type": "object",
-      "required": ["contractVersion", "contextVersion", "contextEpoch", "expiresAt", "tokenExpiresAt", "appCode", "basePath", "routePath", "token", "user", "tenant", "organization", "organizationScopeIds", "roles", "permissions", "dataGrants", "theme", "menus"],
+      "required": ["contractVersion", "contextVersion", "contextEpoch", "expiresAt", "tokenExpiresAt", "appCode", "basePath", "routePath", "token", "user", "tenant", "organization", "organizationScopeIds", "roles", "permissions", "theme", "menus"],
       "properties": {
         "sdkVersion": { "$ref": "#/$defs/SDKVersion" },
         "contractVersion": { "$ref": "#/$defs/MicroPropsContractVersion" },
@@ -91,7 +80,6 @@
         "organizationScopeIds": { "type": ["array", "null"], "x-release-limit": { "maxItems": "maxOrganizationScopeIds" }, "items": { "type": "string", "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$", "minLength": 1 } },
         "roles": { "type": "array", "items": { "$ref": "#/$defs/MicroRole" } },
         "permissions": { "type": "array", "items": { "type": "string" } },
-        "dataGrants": { "type": "array", "items": { "$ref": "#/$defs/MicroDataGrant" } },
         "theme": { "$ref": "#/$defs/MicroTheme" }, "menus": { "type": "array", "items": { "$ref": "#/$defs/MicroMenuItem" } }
       }
     },

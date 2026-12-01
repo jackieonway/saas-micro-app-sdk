@@ -1,6 +1,6 @@
 const authorizationFields = Object.freeze(['sdkVersion', 'contractVersion', 'appCode', 'basePath',
   'contextEpoch', 'contextVersion', 'token', 'expiresAt', 'tokenExpiresAt', 'deploymentVersion', 'entryVersionId',
-  'user', 'tenant', 'organization', 'organizationScopeIds', 'roles', 'permissions', 'dataGrants', 'menus'])
+  'user', 'tenant', 'organization', 'organizationScopeIds', 'roles', 'permissions', 'menus'])
 const knownFields = new Set([...authorizationFields, 'signal', 'theme', 'routePath', 'onNavigate', 'onNotify'])
 
 function canonical(value) {

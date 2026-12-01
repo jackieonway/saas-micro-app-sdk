@@ -11,7 +11,6 @@
     "organizationScopeIds": ["019c0000-0000-7000-8000-000000000004", "019c0000-0000-7000-8000-000000000005"],
     "roles": [{ "id": "019c0000-0000-7000-8000-000000000006", "name": "Reader", "code": "reader" }],
     "permissions": ["order:read"],
-    "dataGrants": [{ "resource": "order", "action": "read", "scope": "ORG_SUBTREE", "subjectUserId": "019c0000-0000-7000-8000-000000000002", "tenantId": "019c0000-0000-7000-8000-000000000003", "organizationIds": ["019c0000-0000-7000-8000-000000000004", "019c0000-0000-7000-8000-000000000005"] }],
     "menus": [{ "id": "019c0000-0000-7000-8000-000000000007", "parentId": null, "type": "MENU", "title": "Orders", "path": "/orders", "icon": "", "sortOrder": 1, "visible": true, "permission": "order:read", "children": [], "linkUrl": null, "linkTarget": null }]
   },
   "notificationPublish": { "idempotencyKey": "fixture.order.created:1", "target": { "kind": "USER", "userId": "019c0000-0000-7000-8000-000000000002", "organizationId": "019c0000-0000-7000-8000-000000000004" }, "type": "INFO", "title": "Order created", "content": "Fixture payload", "link": "/micro/orders/1" },

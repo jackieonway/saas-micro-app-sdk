@@ -196,19 +196,12 @@ fn context_ids(
     tenant: &MicroTenant,
     organization: &MicroOrganization,
     roles: &[MicroRole],
-    grants: &[MicroDataGrant],
     menus: &[MicroMenuItem],
 ) -> bool {
     if ![&user.id, &tenant.id, &organization.id]
         .into_iter()
         .all(|id| uuid_v7(id))
         || roles.iter().any(|role| !uuid_v7(&role.id))
-        || grants.iter().any(|grant| {
-            !uuid_v7(&grant.subject_user_id)
-                || !uuid_v7(&grant.tenant_id)
-                || grant.organization_ids.len() > ORGANIZATION_LIMIT
-                || grant.organization_ids.iter().any(|id| !uuid_v7(id))
-        })
     {
         return false;
     }
@@ -259,20 +252,12 @@ impl AppAuthorizationContext {
                 &self.tenant,
                 &self.organization,
                 &self.roles,
-                &self.data_grants,
                 &self.menus,
             )
         {
             return Err(ProtocolError);
         }
         self.organization_ceiling()?;
-        if self
-            .data_grants
-            .iter()
-            .any(|grant| grant.organization_ids.len() > ORGANIZATION_LIMIT)
-        {
-            return Err(ProtocolError);
-        }
         Ok(())
     }
     /// Read a bounded public context without logging or retaining parser errors.
@@ -299,7 +284,6 @@ impl MicroPropsWire {
                 &self.tenant,
                 &self.organization,
                 &self.roles,
-                &self.data_grants,
                 &self.menus,
             )
         {

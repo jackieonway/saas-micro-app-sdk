@@ -15,7 +15,7 @@
 
 当前 Schema 不包含 iframe 通道版本、MessagePort、bridge 或宿主自定义 ESM 加载模式。`releases/1.0.0/` 中的旧协议属于历史归档；它不参与当前生成和运行时兼容判定。2.0.0 同样保留原始字节。当前 3.0.0 的系统 UUID 字段增加 v7 与 RFC variant 格式约束，wire 字段及独立协议版本不变。
 
-`MicroPropsWire` 是可序列化的数据部分：SDK 版本、上下文版本与 epoch、两个期限、应用与路由、令牌、用户/租户/组织、组织范围、角色、权限、数据授权、主题及菜单。`MicroProps` 在它之上增加 `AbortSignal`、`onNavigate(path)` 和 `onNotify(message, variant?)`。令牌及上下文只能在其用途和有效期内使用。
+`MicroPropsWire` 是可序列化的数据部分：SDK 版本、上下文版本与 epoch、两个期限、应用与路由、令牌、用户/租户/组织、组织范围、角色、权限、主题及菜单。`MicroProps` 在它之上增加 `AbortSignal`、`onNavigate(path)` 和 `onNotify(message, variant?)`。令牌及上下文只能在其用途和有效期内使用。
 
 `QiankunProps` 的 `platform` 包含完整 `MicroProps`，另有 `container`、可选应用名和可选 `services.downloadCsv`。`QiankunLifecycle` 使用标准单参数 `bootstrap` / `mount` / `unmount` / 可选 `update`。容器、signal、回调与宿主服务只存在 TypeScript 运行时模板中，不生成 Rust DTO，不通过 JSON 传输。
 
@@ -49,7 +49,7 @@ npm test
 
 主要解析入口为：
 
-- `AppAuthorizationContext::from_json(bytes)`：先限制输入为 1 MiB，再反序列化并校验必需标识、组织上限与数据授权数组限额。
+- `AppAuthorizationContext::from_json(bytes)`：先限制输入为 1 MiB，再反序列化并校验必需标识、组织上限。
 - `AppAuthorizationContext::organization_ceiling()`：解释组织范围三态，返回硬上限。
 - `MicroPropsWire::from_json(bytes)`：限制 1 MiB，要求显式存在 `organizationScopeIds`，检查正数安全整数 epoch、令牌、应用编码及 `/micro/{appCode}` 基路径等当前模板约束。
 - `NotificationPublishBody::from_json(bytes)`：限制 1 MiB，校验幂等键、目标与文本边界。JavaScript 发布助手另有更小的 64 KiB 发送上限。
@@ -57,7 +57,7 @@ npm test
 
 这些入口与 `validate()` 仅覆盖模板明确实现的约束，不是完整 Schema 校验器，也不负责可信来源、期限和授权。直接使用 `serde_json::from_slice` 不会自动调用 `validate()`；需要边界校验时使用上述入口或显式调用。带令牌的 DTO 不派生 `Debug`，公开解析错误为 `PUBLIC_CONTRACT_INVALID`，不保留输入或底层解析错误。
 
-## 组织范围与数据授权
+## 组织范围
 
 `AppAuthorizationContext.organizationScopeIds` 的三种状态有不同含义：
 
@@ -69,9 +69,7 @@ npm test
 
 不能把缺失和 null 合并，不能截断超限数组后继续授权。`OptionalNullable` 在序列化往返中保留三态；`MicroPropsWire` 采用更严格的必填字段，只允许 null 或数组。
 
-`MicroDataGrant` 描述 `resource`、`action`、`scope`、主体用户、租户和组织集合。范围枚举为 `SELF`、`ORG`、`ORG_SUBTREE`、`TENANT`，但具体资源动作、记录归属和组织树展开规则由业务服务实现。
-
-业务服务先验证平台传输与响应身份绑定，再逐请求校验令牌受众、用户/租户/组织、会话和授权期限、permission、数据授权及记录归属，并将租户和组织上限落实到 SQL。浏览器传来的菜单、按钮可见性或已通过结构校验的 DTO 均不能替代这些判断。
+业务服务先验证平台传输与响应身份绑定，再逐请求校验令牌受众、用户/租户/组织、会话和授权期限、permission 与记录归属，并将租户和组织上限落实到 SQL。浏览器传来的菜单、按钮可见性或已通过结构校验的 DTO 均不能替代这些判断。
 
 ## 通知协议
 
